@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8">
+  <title>אתר חסום</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 60% 40%, #0f0f23 0%, #0a0a14 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #e0e0f0;
+      direction: rtl;
+    }
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 48px 52px;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .icon { font-size: 56px; margin-bottom: 16px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 10px; color: #fff; }
+    .subtitle { font-size: 14px; opacity: 0.6; margin-bottom: 32px; line-height: 1.6; }
+    .site-url {
+      background: rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      opacity: 0.5;
+      margin-bottom: 32px;
+      word-break: break-all;
+    }
+    .challenge-box {
+      background: rgba(255,215,0,0.06);
+      border: 1px solid rgba(255,215,0,0.2);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .challenge-label {
+      font-size: 13px;
+      opacity: 0.6;
+      margin-bottom: 8px;
+    }
+    .challenge-q {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffd700;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    input[type="number"] {
+      width: 140px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 2px solid rgba(255,215,0,0.3);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 20px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    input[type="number"]:focus { border-color: #ffd700; }
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: #ffd700;
+      color: #111;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .feedback {
+      margin-top: 14px;
+      font-size: 14px;
+      min-height: 22px;
+      color: #ff6b6b;
+    }
+    .feedback.ok { color: #6bffb8; }
+    .attempts {
+      font-size: 12px;
+      opacity: 0.4;
+      margin-top: 10px;
+    }
+    .back-link {
+      margin-top: 28px;
+      font-size: 13px;
+      opacity: 0.45;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .back-link:hover { opacity: 0.7; }
+    .cooldown { font-size: 18px; color: #ff6b6b; font-weight: 700; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">🎯</div>
+  <h1>אתה במצב למידה</h1>
+  <p class="subtitle">האתר הזה חסום כרגע.<br>אם זה באמת דחוף — פתור את החידה כדי לגשת.</p>
+  <div class="site-url" id="siteUrl"></div>
+
+  <div class="challenge-box" id="challengeBox">
+    <div class="challenge-label">פתור כדי להמשיך:</div>
+    <div class="challenge-q" id="questionText"></div>
+    <input type="number" id="answerInput" placeholder="תשובה" />
+    <button class="btn" id="submitBtn">בדוק</button>
+    <div class="feedback" id="feedback"></div>
+    <div class="attempts" id="attemptsLabel"></div>
+    <div class="cooldown" id="cooldown" style="display:none"></div>
+  </div>
+
+  <div class="back-link" id="backLink">← חזור ללמידה</div>
+</div>
+
+<script src="blocked.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+#__focus_timer_overlay__ {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 2147483647;
+  background: rgba(15, 15, 25, 0.88);
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  user-select: none;
+  pointer-events: none;
+  min-width: 90px;
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: background 0.4s;
+}
+
+#__focus_timer_overlay__[data-phase="shortBreak"],
+#__focus_timer_overlay__[data-phase="longBreak"] {
+  background: rgba(10, 35, 20, 0.88);
+}
+
+#__focus_timer_overlay__ .ft-phase {
+  font-size: 11px;
+  opacity: 0.7;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+#__focus_timer_overlay__ .ft-time {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+#__focus_encouragement__ {
+  position: fixed;
+  bottom: 90px;
+  right: 18px;
+  z-index: 2147483647;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #ffd700;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,215,0,0.3);
+  animation: ft-slideIn 0.3s ease, ft-fadeOut 0.5s ease 3.5s forwards;
+  pointer-events: none;
+  max-width: 260px;
+  text-align: center;
+  direction: rtl;
+}
+
+@keyframes ft-slideIn {
+  from { transform: translateX(30px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes ft-fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}

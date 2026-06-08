@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8">
+  <title>מצב למידה ממוקד</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 360px;
+      min-height: 200px;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1e;
+      color: #e0e0f0;
+      direction: rtl;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1a1a3e, #12122a);
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-icon { font-size: 22px; }
+    .header-title { font-size: 16px; font-weight: 700; color: #fff; }
+    .header-sub { font-size: 11px; opacity: 0.5; margin-top: 2px; }
+
+    .header-right { margin-right: auto; }
+    .stats-btn {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .stats-btn:hover { background: rgba(255,255,255,0.12); }
+
+    .section { padding: 16px 20px; }
+
+    /* Tabs list */
+    .tabs-label {
+      font-size: 12px;
+      opacity: 0.5;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tabs-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .tabs-list::-webkit-scrollbar { width: 4px; }
+    .tabs-list::-webkit-scrollbar-track { background: transparent; }
+    .tabs-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+    .tab-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .tab-item:hover { background: rgba(255,255,255,0.07); }
+    .tab-item.selected {
+      background: rgba(99,179,237,0.12);
+      border-color: rgba(99,179,237,0.3);
+    }
+    .tab-favicon { width: 16px; height: 16px; flex-shrink: 0; }
+    .tab-title {
+      font-size: 13px;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-check {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .tab-item.selected .tab-check {
+      background: #63b3ed;
+      border-color: #63b3ed;
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    /* Action bar */
+    .action-bar {
+      padding: 14px 20px 18px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .select-all-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.5;
+      margin-bottom: 4px;
+    }
+    .select-all-row span { cursor: pointer; }
+    .select-all-row span:hover { opacity: 1; }
+
+    .btn-start {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #0a0a1a;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+      transition: opacity 0.2s;
+    }
+    .btn-start:hover { opacity: 0.9; }
+    .btn-start:disabled { opacity: 0.3; cursor: default; }
+
+    /* Active session view */
+    #activeView { display: none; padding: 20px; }
+    .active-phase {
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.6;
+      margin-bottom: 4px;
+    }
+    .active-time {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+    .active-cycle {
+      text-align: center;
+      font-size: 11px;
+      opacity: 0.4;
+      margin-bottom: 20px;
+    }
+    .cycle-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .cycle-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+    }
+    .cycle-dot.done { background: #63b3ed; }
+    .cycle-dot.current { background: #ffd700; }
+
+    .active-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+      padding: 12px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+    }
+    .stat-item { text-align: center; }
+    .stat-val { font-size: 20px; font-weight: 700; }
+    .stat-lbl { font-size: 11px; opacity: 0.45; margin-top: 2px; }
+
+    .btn-stop {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid rgba(255,100,100,0.3);
+      border-radius: 10px;
+      background: rgba(255,100,100,0.08);
+      color: #ff6b6b;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn-stop:hover { background: rgba(255,100,100,0.15); }
+
+    /* Stats view */
+    #statsView { display: none; padding: 16px 20px; }
+    .stats-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .stats-title { font-size: 14px; font-weight: 700; }
+    .back-btn {
+      background: none; border: none; color: #aaa; font-size: 20px;
+      cursor: pointer; padding: 0; line-height: 1;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box .val { font-size: 22px; font-weight: 800; }
+    .stat-box .lbl { font-size: 11px; opacity: 0.45; margin-top: 3px; }
+
+    .achievements-title {
+      font-size: 12px;
+      opacity: 0.5;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .achievements-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .achievement {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(255,215,0,0.06);
+      border: 1px solid rgba(255,215,0,0.15);
+    }
+    .achievement.locked {
+      background: rgba(255,255,255,0.03);
+      border-color: rgba(255,255,255,0.07);
+      opacity: 0.45;
+    }
+    .ach-icon { font-size: 20px; }
+    .ach-name { font-size: 13px; font-weight: 600; }
+    .ach-desc { font-size: 11px; opacity: 0.55; margin-top: 1px; }
+  </style>
+</head>
+<body>
+
+<!-- Setup view -->
+<div id="setupView">
+  <div class="header">
+    <div class="header-icon">🎯</div>
+    <div>
+      <div class="header-title">מצב למידה</div>
+      <div class="header-sub">בחר כרטיסיות מותרות</div>
+    </div>
+    <div class="header-right">
+      <button class="stats-btn" id="statsBtn">📊 סטטיסטיקות</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="tabs-label">כרטיסיות פתוחות</div>
+    <div class="tabs-list" id="tabsList">
+      <div style="opacity:0.4; font-size:13px; padding:8px;">טוען כרטיסיות...</div>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <div class="select-all-row">
+      <span id="selectAllBtn">בחר הכל</span>
+      <span id="clearAllBtn">נקה הכל</span>
+    </div>
+    <button class="btn-start" id="startBtn">🚀 התחל סשן לימוד</button>
+  </div>
+</div>
+
+<!-- Active session view -->
+<div id="activeView">
+  <div class="active-phase" id="activePhase">לימוד</div>
+  <div class="active-time" id="activeTime">50:00</div>
+  <div class="cycle-dots" id="cycleDots">
+    <div class="cycle-dot current"></div>
+    <div class="cycle-dot"></div>
+    <div class="cycle-dot"></div>
+  </div>
+  <div class="active-stats">
+    <div class="stat-item">
+      <div class="stat-val" id="statWork">0</div>
+      <div class="stat-lbl">דקות לימוד</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val" id="statBlocked">0</div>
+      <div class="stat-lbl">ניסיונות חסימה</div>
+    </div>
+  </div>
+  <button class="btn-stop" id="stopBtn">⏹ סיים סשן</button>
+</div>
+
+<!-- Stats view -->
+<div id="statsView">
+  <div class="stats-header">
+    <div class="stats-title">📊 סטטיסטיקות ✨</div>
+    <button class="back-btn" id="backBtn">←</button>
+  </div>
+  <div class="stats-grid" id="statsGrid"></div>
+  <div class="achievements-title">הישגים</div>
+  <div class="achievements-list" id="achievementsList"></div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
