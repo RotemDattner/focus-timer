@@ -7,7 +7,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       width: 360px;
-      min-height: 200px;
+      max-height: 600px;
+      overflow-y: auto;
       font-family: 'Segoe UI', Arial, sans-serif;
       background: #0f0f1e;
       color: #e0e0f0;
@@ -137,33 +138,33 @@
     .btn-start:disabled { opacity: 0.3; cursor: default; }
 
     /* Active session view */
-    #activeView { display: none; padding: 20px; }
+    #activeView { display: none; padding: 16px 20px 20px; }
     .active-phase {
       text-align: center;
-      font-size: 13px;
+      font-size: 12px;
       opacity: 0.6;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .active-time {
       text-align: center;
-      font-size: 42px;
+      font-size: 36px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #fff;
       font-variant-numeric: tabular-nums;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .active-cycle {
       text-align: center;
       font-size: 11px;
       opacity: 0.4;
-      margin-bottom: 20px;
+      margin-bottom: 10px;
     }
     .cycle-dots {
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
     .cycle-dot {
       width: 10px; height: 10px; border-radius: 50%;
@@ -175,8 +176,8 @@
     .active-stats {
       display: flex;
       justify-content: space-around;
-      margin-bottom: 20px;
-      padding: 12px;
+      margin-bottom: 12px;
+      padding: 10px;
       background: rgba(255,255,255,0.04);
       border-radius: 10px;
     }

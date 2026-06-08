@@ -41,6 +41,7 @@ function tick() {
   if (state.secondsLeft <= 0) {
     advancePhase();
   } else {
+    persistState();
     broadcastTimer();
   }
 }
@@ -105,12 +106,18 @@ function startSession(whitelist) {
     cleanSession: true,
   };
   chrome.alarms.create('focusTick', { periodInMinutes: 1 / 60 });
+  persistState();
   broadcastTimer();
+}
+
+function persistState() {
+  chrome.storage.session.set({ focusState: state });
 }
 
 function stopSession() {
   state.active = false;
   chrome.alarms.clear('focusTick');
+  persistState();
 
   const sessionData = buildSessionSummary();
   saveSessionStats(sessionData);

@@ -22,9 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('stopBtn').addEventListener('click', stopSession);
   document.getElementById('backBtn').addEventListener('click', showSetup);
 
-  chrome.runtime.sendMessage({ type: 'GET_STATE' }, (res) => {
-    if (res?.state?.active) {
-      showActive(res.state);
+  // Read state from storage first (reliable even if service worker is sleeping)
+  chrome.storage.session.get('focusState', (data) => {
+    const saved = data.focusState;
+    if (saved?.active) {
+      showActive(saved);
       startPolling();
     } else {
       showSetup();
@@ -36,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ── Views ─────────────────────────────────────────────────────────────────────
 
 function showSetup() {
-  document.getElementById('setupView').style.display = '';
+  document.getElementById('setupView').style.display = 'block';
   document.getElementById('activeView').style.display = 'none';
   document.getElementById('statsView').style.display = 'none';
   stopPolling();
@@ -44,7 +46,7 @@ function showSetup() {
 
 function showActive(state) {
   document.getElementById('setupView').style.display = 'none';
-  document.getElementById('activeView').style.display = '';
+  document.getElementById('activeView').style.display = 'block';
   document.getElementById('statsView').style.display = 'none';
   renderActive(state);
 }
@@ -52,7 +54,7 @@ function showActive(state) {
 function showStats() {
   document.getElementById('setupView').style.display = 'none';
   document.getElementById('activeView').style.display = 'none';
-  document.getElementById('statsView').style.display = '';
+  document.getElementById('statsView').style.display = 'block';
   loadStats();
 }
 
@@ -165,8 +167,9 @@ function renderActive(state) {
 function startPolling() {
   stopPolling();
   timerInterval = setInterval(() => {
-    chrome.runtime.sendMessage({ type: 'GET_STATE' }, (res) => {
-      if (res?.state?.active) renderActive(res.state);
+    chrome.storage.session.get('focusState', (data) => {
+      const s = data.focusState;
+      if (s?.active) renderActive(s);
       else { stopPolling(); showSetup(); loadTabs(); }
     });
   }, 500);
